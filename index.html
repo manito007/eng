@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영어 받아쓰기 · Dictation</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e7ef;--pr:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--wn:#e8590c;--ex:#1971c2;--sf:#eef1fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141a;--card:#1c2029;--tx:#e8ebf2;--mu:#98a2b3;--bd:#2c3240;--pr:#748ffc;--ok:#51cf66;--bad:#ff6b6b;--wn:#ffa94d;--ex:#74c0fc;--sf:#242a38;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12141a;--card:#1c2029;--tx:#e8ebf2;--mu:#98a2b3;--bd:#2c3240;--pr:#748ffc;--ok:#51cf66;--bad:#ff6b6b;--wn:#ffa94d;--ex:#74c0fc;--sf:#242a38;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,"Segoe UI","Noto Sans KR",sans-serif}
+#app{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--pr);color:#fff;border-color:var(--pr)}
+.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);resize:vertical}
+#src{min-height:140px;font-size:14px}
+.lv{flex:1 1 140px;text-align:left}.lv small{display:block;opacity:.8;font-size:12px}
+.badge{background:var(--sf);color:var(--pr);border-radius:20px;padding:3px 12px;font-weight:600;font-size:14px}
+.bar{height:8px;background:var(--sf);border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--pr);width:0;transition:width .2s}
+.hint{font-size:18px;letter-spacing:.5px;background:var(--sf);border-radius:10px;padding:10px 12px;margin-bottom:12px;word-break:break-word}
+.play{font-size:18px;padding:12px 22px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat div{background:var(--sf);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}
+.w{display:inline-block;margin:2px 3px;padding:0 4px;border-radius:5px}
+.c-bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);font-weight:600}
+.c-wn{background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wn);font-weight:600}
+.c-ex{background:color-mix(in srgb,var(--ex) 18%,transparent);color:var(--ex);text-decoration:line-through}
+.lab{font-size:12px;color:var(--mu);margin-top:6px}
+.err{font-size:14px;padding-left:18px;margin:6px 0}.err li{margin:5px 0}
+.pill{font-size:12px;padding:1px 8px;border-radius:12px;background:var(--sf);margin-right:4px}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.err button,.err a{padding:1px 8px;font-size:13px;margin-left:4px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const FW=new Set('a an the to of in on at for and or but so if as is are was were be been am do does did will would can could should shall may might it its this that these those with from by about into than then there their they he she we you i me my your our his her not no have has had what who how which when while just also very'.split(' '));
+const DEFAULT=`Have you ever sat in a doctor’s office for hours despite having an appointment at a specific time, has the hotel turned down your reservation because it’s full? Or have you been bumped off a flight that you paid for? These are all symptoms of overbooking, a practice where businesses and institutions sell or book more than their full capacity. While often infuriating for the customer, overbooking happens because it increases profits while also letting businesses optimize their resources. They know that not everyone will show up to their appointments, reservations and flights, so they make more available than they actually have to offer. Airlines are the classical example, partially because it happens so often, about 50000 people get bumped off their flights each year. That figure comes at little surprise to the airlines themselves, which used statistics to determine exactly how many tickets to sell. It’s a delicate operation, sell too few and they’re wasting seats, sell too many and they pay penalties, money, free flights, hotel stays and annoyed customers. So here’s a simplified version of how their calculations work. Airlines have collected years worth of information about who does and doesn’t show up for certain flights. They know, for example, that on a particular route, the probability that each individual customer will show up on time is 90 percent. For the sake of simplicity, will assume that every customer is traveling individually rather than as families or groups, then if there are 180 seats on the plane and they sell 180 tickets, the most likely result is that 162 passengers will board. But of course, you could also end up with more passengers or fewer. The probability for each value is given by what’s called a binomial distribution, which peaks at the most likely outcome. Now let’s look at the revenue. The airline makes money from each ticket buyer and loses money for each person who gets bumped. Let’s say a ticket costs 250 dollars and isn’t exchangeable for a later flight and the cost of bumping a passenger is 800 dollars. These numbers are just for the sake of example. Actual amounts vary considerably. So here, if you don’t sell any extra tickets, you make 45000 dollars. If you sell 15 extras and at least 15 people are no shows, you make forty eight thousand seven hundred fifty dollars. That’s the best case. In the worst case, everyone shows up, 15 unlucky passengers get bumped and the revenue will only be thirty six thousand seven hundred fifty dollars, even less than if you only sold 180 tickets in the first place. But what matters isn’t just how good or bad a scenario is financially, but how likely it is to happen. So how likely is each scenario? We can find out by using the binomial distribution in this example, the probability of exactly 195 passengers boarding is almost zero percent. The probability of exactly 184 passengers boarding is one point one one percent and so on. Multiply these probabilities by the revenue for each case, add them all up and subtract the sum from the earnings by 195 sold tickets and you get the expected revenue for selling 195 tickets. By repeating this calculation for various numbers of extra tickets, the airline can find the one likely to yield the highest revenue in this example. That’s 198 tickets from which the airline will probably make forty eight thousand seven hundred seventy four dollars, almost 4000 more than without overbooking. And that’s just for one flight. Multiply that by a million flights per airline per year. And overbooking adds up fast. Of course, the actual calculation is much more complicated airlines apply many factors to create even more accurate models, but should they? Some argue that overbooking is unethical. You’re charging two people for the same resource. Of course, if you’re 100 percent sure someone won’t show up, it’s fine to sell their seat. But what if you’re only 95 percent sure, 75 percent. Is there a number that separates being unethical from being practical?`;
+const LV={easy:['Easy','초급','힌트 많음 · 속도 조절'],normal:['Normal','중급','주요 단어 힌트 일부'],hard:['Hard','고급','힌트 없음 · 토익 방식'],expert:['Expert','실전','1.0배속 · 문장당 2회 · 일괄 채점']};
+let S={one:[],sents:[],ans:[],i:0,lv:'easy',rate:1,loop:false,plays:[],res:null,warn:false,retest:false,src:DEFAULT,only:false};
+let wrong=[];try{wrong=JSON.parse(localStorage.getItem('dwrong')||'[]')}catch(e){}
+const saveW=()=>{try{localStorage.setItem('dwrong',JSON.stringify(wrong))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const split=t=>t.replace(/\s+/g,' ').trim().split(/(?<=[.?!])\s+/).filter(x=>x.length>1);
+const TTS='speechSynthesis' in window;
+function pick(){const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='en-US'&&/Google|Samantha|Aria|Jenny|Natural/.test(x.name))||v.find(x=>x.lang==='en-US')||v.find(x=>x.lang.startsWith('en'))}
+function speak(t,r,loop){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=pick();if(v)u.voice=v;u.onend=()=>{if(loop&&S.loop&&!S.res)setTimeout(()=>S.loop&&speak(t,r,true),700)};speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,.85)});
+if(TTS)speechSynthesis.onvoiceschanged=()=>{};
+
+function home(){speechSynthesis&&speechSynthesis.cancel();const n=split(S.src).length;
+app.innerHTML=`<h1>🎧 영어 받아쓰기</h1><p class=mu>음성만 듣고 한 문장씩 받아쓰세요. 제출 전에는 원문이 보이지 않습니다.</p>
+${TTS?'':'<div class=card><b class=no>이 브라우저는 음성 합성(TTS)을 지원하지 않습니다.</b> Chrome·Safari·Edge에서 열어 주세요.</div>'}
+<div class=card><h2>1. 지문</h2><textarea id=src spellcheck=false>${esc(S.src)}</textarea><div class=mu id=sc>${n}문장</div></div>
+<div class=card><h2>2. 난이도</h2><div class=row>${Object.keys(LV).map(k=>`<button class="lv ${S.lv===k?'on':''}" onclick="S.lv='${k}';home()">${LV[k][0]} · ${LV[k][1]}<small>${LV[k][2]}</small></button>`).join('')}</div></div>
+<div class=row><button class="pri play" onclick="go()">시작하기</button>${wrong.length?`<button onclick="retest()">오답노트 재시험 (${wrong.length})</button><button onclick="if(S.cw){wrong=[];saveW();S.cw=0;home()}else{S.cw=1;this.textContent='한 번 더 누르면 비웁니다'}">오답노트 비우기</button>`:''}</div>`;
+$('#src').oninput=e=>{S.src=e.target.value;$('#sc').textContent=split(S.src).length+'문장'}}
+function begin(list,rt){S.sents=list;S.ans=list.map(()=>'');S.i=0;S.plays=[];S.res=null;S.one=[];S.retest=rt;S.warn=false;S.loop=false;S.only=false;study()}
+function go(){const l=split(S.src);if(!l.length)return;begin(l,false)}
+function retest(){begin([...wrong],true)}
+function hint(s){if(S.lv==='hard'||S.lv==='expert')return'';return s.split(' ').map((w,k)=>{const c=w.replace(/[^\w']/g,'').toLowerCase(),h=(k*7+c.length*3)%10;const show=S.lv==='easy'?h<6:(!FW.has(c)&&h<5);return show?esc(w):'_'.repeat(Math.max(3,c.length))}).join(' ')}
+function study(){const L=LV[S.lv],ex=S.lv==='expert',h=hint(S.sents[S.i]);
+app.innerHTML=`<div class="row sp"><span class="row"><button id=hm onclick="goHome()">🏠 홈</button><span class=badge>${L[0]} · ${L[1]}</span></span><b id=cnt></b></div><div class=bar><i id=pb></i></div>
+<div class=card>${h?`<div class=hint>${h}</div>`:''}
+<div class=row><button class="pri play" id=pl onclick="play()">▶ 재생</button><button id=lp onclick="S.loop=!S.loop;if(!S.loop)speechSynthesis.cancel();else play();upd()" ${ex?'disabled':''}>🔁 반복</button><button onclick="speechSynthesis.cancel()">■ 정지</button><span class=mu id=pi></span></div>
+<div class=row style="margin:10px 0"><span class=mu>속도</span>${[.75,1,1.25,1.5].map(r=>`<button class="sr ${S.rate===r&&!ex?'on':''}" data-r="${r}" ${ex?'disabled':''} onclick="S.rate=${r};upd()">${r}x</button>`).join('')}</div>
+<textarea id=in rows=3 placeholder="들리는 문장을 영어로 입력하세요 (Enter: 채점 / 다음 문장)" autocapitalize=off autocorrect=off autocomplete=off spellcheck=false lang=en inputmode=text></textarea>${ex?'':'<div class=row style="margin-top:10px"><button class=pri id=g1 onclick="one()">✔ 이 문장 채점</button></div>'}<div id=fb></div></div>
+<div class="row sp"><button onclick="mv(-1)" id=pv>← 이전</button><button onclick="mv(1)" id=nx>다음 →</button></div>
+<div class=row style="margin-top:14px"><button class="pri play" onclick="submit()">제출하고 채점</button><span class=no id=wr></span></div>`;
+const t=$('#in');t.value=S.ans[S.i]||'';showFb();t.oninput=()=>{S.ans[S.i]=t.value;S.warn=false;upd()};
+t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(S.lv!=='expert'&&!S.one[S.i]&&t.value.trim())one();else if(S.i<S.sents.length-1)mv(1)}};upd();if(!/Android|iPhone/.test(navigator.userAgent))t.focus()}
+function upd(){const n=S.sents.length,d=S.ans.filter(a=>a&&a.trim()).length,p=S.plays[S.i]||0,ex=S.lv==='expert';
+$('#cnt').textContent=`문장 ${S.i+1} / ${n} · 입력 ${d}/${n}`;$('#pb').style.width=d/n*100+'%';
+$('#pl').disabled=ex&&p>=2;$('#pi').textContent=ex?`재생 ${p}/2회`:'';
+$('#lp').classList.toggle('on',S.loop);document.querySelectorAll('.sr').forEach(b=>b.classList.toggle('on',!ex&&+b.dataset.r===S.rate));
+$('#pv').disabled=S.i===0;$('#nx').disabled=S.i===n-1;$('#wr').textContent=S.warn?`빈 문장 ${n-d}개가 있어요. 한 번 더 누르면 제출됩니다.`:''}
+function play(){const ex=S.lv==='expert';if(ex&&(S.plays[S.i]||0)>=2)return;S.plays[S.i]=(S.plays[S.i]||0)+1;speak(S.sents[S.i],ex?1:S.rate,S.loop&&!ex);upd()}
+function mv(d){speechSynthesis.cancel();S.loop=false;S.i=Math.max(0,Math.min(S.sents.length-1,S.i+d));study()}
+function showFb(){const r=S.one[S.i],t=$('#in'),g=$('#g1');if(!r){t.readOnly=false;if(g)g.disabled=false;$('#fb').innerHTML='';return}t.readOnly=true;if(g)g.disabled=true;$('#fb').innerHTML=item(r)+'<div class=row style="margin-top:10px"><button onclick="S.one[S.i]=null;showFb();$(\'#in\').focus()">✏️ 수정해서 다시 채점</button>'+(S.i<S.sents.length-1?'<button class=pri onclick="mv(1)">다음 문장 →</button>':'')+'</div>'}
+function one(){const u=S.ans[S.i]||'';if(!u.trim()){$('#fb').innerHTML='<p class=no>먼저 문장을 입력하세요.</p>';return}speechSynthesis.cancel();S.loop=false;const r=gr(S.sents[S.i],u);S.one[S.i]=r;const x=wrong.indexOf(r.s);if(r.ok){if(x>=0)wrong.splice(x,1)}else if(x<0)wrong.push(r.s);saveW();showFb();upd()}
+const item=r=>`<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:10px"><div class="row sp"><b class="${r.ok?'ok':'no'}">${r.ok?'정답 🎉':'오답'} · ${r.acc}%</b><button data-say="${esc(r.s)}">🔊 다시 듣기</button></div><div class=lab>정답 문장</div><div>${esc(r.s)}</div><div class=lab>정답 단어 비교</div><div>${r.o.filter(x=>x.r).map(x=>`<span class="w ${cls(x.t)}">${esc(x.r)}</span>`).join('')}</div><div class=lab>나의 답변</div><div>${r.o.filter(x=>x.u).map(x=>`<span class="w ${cls(x.t)}">${esc(x.u)}</span>`).join('')}</div>${r.ok?'':`<ul class=err>${r.o.filter(x=>x.t!=='ok').map(x=>`<li><span class=pill>${TL[x.t]}</span>${x.r?`정답 <b>${esc(x.r)}</b>`:''}${x.r&&x.u?' → ':''}${x.u?`입력 <b>${esc(x.u)}</b>`:''}<br><span class=mu>${why(x)}</span>${x.r?`<br><button data-say="${esc(x.r)}">🔊 발음</button><a class=btn target=_blank rel=noopener href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(x.r)}">뜻 보기</a>`:''}</li>`).join('')}</ul>`}</div>`;
+function goHome(){const b=$('#hm');if(S.ans.some(a=>a&&a.trim())&&!S.hw){S.hw=1;b.textContent='입력한 답변이 사라져요. 한 번 더 누르면 홈으로';return}S.hw=0;home()}
+function submit(){const e=S.ans.filter(a=>!a||!a.trim()).length;if(e&&!S.warn){S.warn=true;upd();return}speechSynthesis.cancel();grade();result()}
+
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/(\d),(\d)/g,'$1$2').replace(/[^a-z0-9'\s-]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+function lev(a,b){const d=Array.from({length:a.length+1},(_, i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function align(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=0;i<=n;i++)d[i][0]=i;for(let j=0;j<=m;j++)d[0][j]=j;
+for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+let i=n,j=m,o=[];while(i||j){const c=i&&j&&a[i-1]===b[j-1]?0:1;if(i&&j&&d[i][j]===d[i-1][j-1]+c){o.push(c?{t:'sub',r:a[i-1],u:b[j-1]}:{t:'ok',r:a[i-1]});i--;j--}else if(i&&d[i][j]===d[i-1][j]+1){o.push({t:'del',r:a[i-1]});i--}else{o.push({t:'add',u:b[j-1]});j--}}return o.reverse()}
+function fix(o){o.forEach(x=>{if(x.t==='sub'){const r=x.r,u=x.u;x.t=(r.startsWith(u)||u.startsWith(r))&&Math.abs(r.length-u.length)<=3?'gram':(lev(r,u)<=2&&Math.min(r.length,u.length)>3?'spell':'wrong')}});
+o.filter(x=>x.t==='del').forEach(d=>{const a=o.find(x=>x.t==='add'&&x.u===d.r&&!x.m);if(a){a.m=d.m=1;a.t=d.t='order'}})}
+function gr(s,u){const a=norm(s),b=norm(u||''),o=align(a,b);fix(o);const hit=o.filter(x=>x.t==='ok').length,mx=Math.max(a.length,b.length,1);return{s,u:u||'',o,hit,mx,acc:Math.round(hit/mx*100),ok:hit===mx}}
+function grade(){S.res=S.sents.map((s,k)=>gr(s,S.ans[k]));
+S.res.forEach(r=>{const x=wrong.indexOf(r.s);if(r.ok){if(x>=0)wrong.splice(x,1)}else if(x<0)wrong.push(r.s)});saveW()}
+const TL={spell:'철자',del:'누락',add:'추가',order:'순서',gram:'문법(형태)',wrong:'오인식'};
+const cls=t=>t==='ok'?'':(t==='del'||t==='wrong')?'c-bad':(t==='add'||t==='order')?'c-ex':'c-wn';
+function why(x){const r=x.r||'',t=x.t;
+if(t==='add')return'들리지 않은 부분을 추측해서 채웠거나, 없는 소리를 넣었어요.';
+if(t==='order')return'단어는 들었지만 순서를 놓쳤어요. 주어-동사-목적어 구조를 의식하며 들어 보세요.';
+if(/\d/.test(r))return'숫자는 읽는 방식이 달라요. thousand·hundred 단위로 끊어서 들어 보세요.';
+if(r.includes("'"))return'축약형(let’s, doesn’t 등)은 한 덩어리로 짧게 발음돼요.';
+if(t==='gram')return'어미(-s, -ed, -ing)의 끝소리는 약해서 놓치기 쉬워요. 문장 구조로 판단해 보세요.';
+if(t==='spell')return'소리는 맞게 들었지만 철자가 달라요. 이 단어의 철자를 따로 외워 두세요.';
+if(FW.has(r))return'관사·전치사·접속사 같은 기능어는 약하고 짧게 발음되어 앞뒤 단어에 묻혀요(약한 발음·연음).';
+return t==='del'?'앞뒤 단어와 연음되어 단어 경계가 흐려졌거나, 처음 듣는 단어일 수 있어요.':'비슷한 소리의 다른 단어로 들었어요. 연음 때문에 단어 경계를 잘못 나눴을 수 있어요.'}
+function result(){const R=S.res,n=R.length,okn=R.filter(r=>r.ok).length,H=R.reduce((a,r)=>a+r.hit,0),M=R.reduce((a,r)=>a+r.mx,0),pct=Math.round(H/M*100);
+const list=R.map((r,k)=>({...r,k})).filter(r=>!S.only||!r.ok);
+app.innerHTML=`<h1>채점 결과</h1><div class="card stat"><div><b>${pct}%</b>전체 정답률</div><div><b>${n}</b>전체 문장</div><div><b class=ok>${okn}</b>정확한 문장</div><div><b class=no>${n-okn}</b>오답 문장</div><div><b>${H}/${M}</b>단어 정확도</div></div>
+<div class=row><button class="${S.only?'on':''}" onclick="S.only=!S.only;result()">틀린 문장만 보기</button>${n-okn?`<button class=pri onclick="retest()">오답 재시험 (${wrong.length})</button>`:''}<button onclick="home()">🏠 홈으로</button></div>
+<p class=mu>비교 시 대소문자·문장부호는 무시합니다. ${n-okn?'틀린 문장은 오답노트에 저장되었습니다.':'모두 정확합니다! 🎉'}</p>
+${list.map(r=>`<div class=card><div class="row sp"><b>#${r.k+1} <span class="${r.ok?'ok':'no'}">${r.ok?'정답':'오답'} · ${r.acc}%</span></b><button data-say="${esc(r.s)}">🔊 다시 듣기</button></div>
+<div class=lab>정답 문장</div><div>${esc(r.s)}</div>
+<div class=lab>정답 단어 비교</div><div>${r.o.filter(x=>x.r).map(x=>`<span class="w ${cls(x.t)}">${esc(x.r)}</span>`).join('')}</div>
+<div class=lab>나의 답변</div><div>${r.u.trim()?r.o.filter(x=>x.u).map(x=>`<span class="w ${cls(x.t)}">${esc(x.u)}</span>`).join(''):'<span class=mu>(입력 없음)</span>'}</div>
+${r.ok?'':`<ul class=err>${r.o.filter(x=>x.t!=='ok').map(x=>`<li><span class=pill>${TL[x.t]}</span>${x.r?`정답 <b>${esc(x.r)}</b>`:''}${x.r&&x.u?' → ':''}${x.u?`입력 <b>${esc(x.u)}</b>`:''}<br><span class=mu>${why(x)}</span>${x.r?`<br><button data-say="${esc(x.r)}">🔊 발음</button><a class=btn target=_blank rel=noopener href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(x.r)}">뜻 보기</a>`:''}</li>`).join('')}</ul>`}</div>`).join('')}`;window.scrollTo(0,0)}
+home();
+</script></body></html>
