@@ -49,7 +49,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const split=t=>t.replace(/\s+/g,' ').trim().split(/(?<=[.?!])\s+/).filter(x=>x.length>1);
 const TTS='speechSynthesis' in window;
 function pick(){const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='en-US'&&/Google|Samantha|Aria|Jenny|Natural/.test(x.name))||v.find(x=>x.lang==='en-US')||v.find(x=>x.lang.startsWith('en'))}
-function speak(t,r,loop){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=pick();if(v)u.voice=v;u.onend=()=>{if(loop&&S.loop&&!S.res)setTimeout(()=>S.loop&&speak(t,r,true),700)};speechSynthesis.speak(u)}
+function speak(t,r,loop){if(!TTS)return;if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;const v=pick();if(v)u.voice=v;u.onend=()=>{if(loop&&S.loop&&!S.res)setTimeout(()=>S.loop&&speak(t,r,true),700)};speechSynthesis.resume();speechSynthesis.speak(u)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,.85)});
 if(TTS)speechSynthesis.onvoiceschanged=()=>{};
 
